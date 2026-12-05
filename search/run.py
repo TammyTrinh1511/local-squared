@@ -16,6 +16,7 @@ import time
 
 import torch
 
+from harness.data import prepare_dataset
 from harness.runner import run_trial_subprocess
 from report.tables import append_jsonl, read_jsonl
 from search.ratchet import Costs, evaluate, score_start
@@ -111,6 +112,7 @@ def main(argv=None) -> int:
     if len(args.init_seeds) < 2:
         ap.error("--init-seeds needs at least two seeds")
     args.run = args.run or os.path.join("runs", args.method)
+    prepare_dataset(args.dataset, args.data_dir)
     run_search(args)
     return 0
 

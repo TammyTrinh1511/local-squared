@@ -82,6 +82,23 @@ def _load_torchvision(name, data_dir):
     return x, y, x_test, y_test, 10, n_val, name == "cifar10"
 
 
+def prepare_dataset(name: str, data_dir: str = "data") -> None:
+    """Download a dataset if it is missing, without loading it.
+
+    Every entry point calls this once before its first trial. Otherwise the
+    first trial downloads the data inside its time limit (CIFAR-10 is 170 MB
+    from a slow server) and is charged for the download.
+    """
+    if name not in ("cifar10", "mnist"):
+        return
+    from torchvision import datasets
+
+    cls = {"cifar10": datasets.CIFAR10, "mnist": datasets.MNIST}[name]
+    print(f"checking {name} in {data_dir} (downloads once if missing)...", flush=True)
+    cls(data_dir, train=True, download=True)
+    cls(data_dir, train=False, download=True)
+
+
 def load_data(name: str, device, data_dir: str = "data") -> Data:
     if name == "digits":
         x, y, x_test, y_test, n_classes, n_val, flip = _load_digits()

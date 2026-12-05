@@ -20,6 +20,7 @@ from agent.llm import ChatClient
 from agent.mock import MockClient
 from agent.prompt import build_messages
 from agent.validator import parse_response, static_check
+from harness.data import prepare_dataset
 from harness.meters import GpuEnergyMeter
 from harness.runner import REPO_ROOT, run_trial_subprocess
 from report.tables import append_jsonl, read_jsonl
@@ -164,6 +165,7 @@ def main(argv=None) -> int:
     else:
         client = ChatClient(args.llm_url, args.llm_model, args.temperature,
                             allow_remote=args.allow_remote)
+    prepare_dataset(args.dataset, args.data_dir)
     run_agent(args, client)
     return 0
 

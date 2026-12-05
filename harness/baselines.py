@@ -11,6 +11,7 @@ import argparse
 
 import torch
 
+from harness.data import prepare_dataset
 from harness.runner import run_trial_subprocess
 from report.tables import append_jsonl, read_jsonl, results_table
 
@@ -28,6 +29,7 @@ def main(argv=None) -> int:
     ap.add_argument("--data-dir", default="data")
     ap.add_argument("--out", default="runs/baselines.jsonl")
     args = ap.parse_args(argv)
+    prepare_dataset(args.dataset, args.data_dir)
 
     def same_setup(r):
         return (r.get("dataset"), r.get("arch"), r.get("budget_s")) == \
