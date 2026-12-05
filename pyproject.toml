@@ -1,0 +1,10 @@
+[project]
+name = "local-squared"
+version = "0.1.0"
+description = "A local-first LLM agent that searches for local learning rules, with energy on the scoreboard."
+requires-python = ">=3.10"
+dependencies = ["torch", "torchvision", "scikit-learn", "optuna", "matplotlib"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
