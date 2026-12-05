@@ -35,7 +35,10 @@ def main(argv=None) -> int:
         return (r.get("dataset"), r.get("arch"), r.get("budget_s")) == \
                (args.dataset, args.arch, args.budget)
 
-    done = {(r["rule"], r["seed"]) for r in read_jsonl(args.out) if same_setup(r)}
+    # runs that crashed (wrong device, out of memory, timeout) are tried again on restart;
+    # a diverged run is a real result for that rule and is kept
+    done = {(r["rule"], r["seed"]) for r in read_jsonl(args.out)
+            if same_setup(r) and r.get("status") in ("ok", "diverged")}
     for rule in args.rules:
         for seed in args.seeds:
             if (rule, seed) in done:

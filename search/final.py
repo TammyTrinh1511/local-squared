@@ -55,7 +55,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     prepare_dataset(args.dataset, args.data_dir)
 
-    done = {(r["method"], r["seed"]) for r in read_jsonl(args.out)}
+    # crashed runs are tried again on restart; a diverged run is a real result
+    done = {(r["method"], r["seed"]) for r in read_jsonl(args.out)
+            if r.get("status") in ("ok", "diverged")}
     for method, rule, config in candidates(args.runs, args.seed_rule):
         for seed in args.seeds:
             if (method, seed) in done:
